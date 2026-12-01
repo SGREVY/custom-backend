@@ -2,6 +2,7 @@
 using Backend_custom_test.API.Data;
 using Backend_custom_test.API.Models;
 using Microsoft.EntityFrameworkCore;
+using Backend_custom_test.API.Endpoints;
 
 // ==========================================
 // MÉTODO PARA CALCULAR LA GUARDIA MENSUAL
@@ -69,6 +70,9 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 app.UseCors("ReactPolicy");
+
+app.MapEncuestasEndpoints();
+app.MapEncuestasEmpleadosEndpoints();
 
 // ==========================================
 // CONSULTAR SOLICITUDES DE UN EMPLEADO
